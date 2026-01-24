@@ -17,14 +17,14 @@ function randomCommits() {
 // ================= CONFIG =================
 
 // Target year
-const YEAR = 2025;
+const YEAR = 2026;
 
 // Target month (0-based: Jan=0, Aug=7)
-const MONTH = 6;
+const MONTH = 1;
 
 // Day range inside the month
-const START_DAY = 13; // from day 1
-const END_DAY = 25; // to day 4
+const START_DAY = 19; // from day 1
+const END_DAY = 23; // to day 4
 
 // ==========================================
 
