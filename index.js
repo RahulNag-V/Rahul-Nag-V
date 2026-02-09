@@ -9,8 +9,8 @@ const path = "./data.json";
 function randomCommits() {
   const roll = Math.random();
 
-  if (roll < 0.25) return 0; // 25% chance = no commit
-  if (roll < 0.6) return 1; // 35% chance = 1 commit
+  if (roll < 0.10) return 0; // 25% chance = no commit
+  if (roll < 0.20) return 1; // 35% chance = 1 commit
   return Math.floor(Math.random() * 9) + 12; // 40% chance = 12–20 commits
 }
 
@@ -23,8 +23,8 @@ const YEAR = 2026;
 const MONTH = 1;
 
 // Day range inside the month
-const START_DAY = 19; // from day 1
-const END_DAY = 23; // to day 4
+const START_DAY = 1; // from day 1
+const END_DAY = 17; // to day 4
 
 // ==========================================
 
