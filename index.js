@@ -20,11 +20,11 @@ function randomCommits() {
 const YEAR = 2026;
 
 // Target month (0-based: Jan=0, Aug=7)
-const MONTH = 1;
+const MONTH = 4;
 
 // Day range inside the month
 const START_DAY = 1; // from day 1
-const END_DAY = 17; // to day 4
+const END_DAY = 30; // to day 4
 
 // ==========================================
 
