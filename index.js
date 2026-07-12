@@ -9,32 +9,25 @@ const path = "./data.json";
 function randomCommits() {
   const roll = Math.random();
 
-  if (roll < 0.10) return 0; // 25% chance = no commit
-  if (roll < 0.20) return 1; // 35% chance = 1 commit
-  return Math.floor(Math.random() * 9) + 12; // 40% chance = 12–20 commits
+  if (roll < 0.10) return 0; // 10% chance = no commit
+  if (roll < 0.20) return 1; // 10% chance = 1 commit
+  return Math.floor(Math.random() * 9) + 12; // 80% chance = 12–20 commits
 }
 
 // ================= CONFIG =================
 
-// Target year
-const YEAR = 2026;
+// Start Date
+const START_DATE = moment("2026-04-05");
 
-// Target month (0-based: Jan=0, Aug=7)
-const MONTH = 5;
-
-// Day range inside the month
-const START_DAY = 1; // from day 1
-const END_DAY = 30; // to day 4
+// End Date
+const END_DATE = moment("2026-07-11");
 
 // ==========================================
 
 async function makeRangeCommits() {
-  const start = moment({ year: YEAR, month: MONTH, day: START_DAY });
-  const end = moment({ year: YEAR, month: MONTH, day: END_DAY });
+  let day = START_DATE.clone();
 
-  let day = start.clone();
-
-  while (day.isSameOrBefore(end)) {
+  while (day.isSameOrBefore(END_DATE, "day")) {
     const commitsToday = randomCommits();
 
     console.log(`${day.format("YYYY-MM-DD")} → ${commitsToday} commits`);
@@ -47,10 +40,14 @@ async function makeRangeCommits() {
         .second(Math.floor(Math.random() * 60))
         .format();
 
-      const data = { date: commitTime, commit: i + 1 };
+      const data = {
+        date: commitTime,
+        commit: i + 1,
+      };
 
       await jsonfile.writeFile(path, data, { spaces: 2 });
       await git.add(path);
+
       await git.commit(`Commit ${i + 1} on ${commitTime}`, {
         "--date": commitTime,
       });
@@ -60,7 +57,9 @@ async function makeRangeCommits() {
   }
 
   await git.push();
-  console.log(`\n✅ Commits pushed from day ${START_DAY} to ${END_DAY}`);
+  console.log(
+    `\n✅ Commits pushed from ${START_DATE.format("YYYY-MM-DD")} to ${END_DATE.format("YYYY-MM-DD")}`
+  );
 }
 
 makeRangeCommits().catch((err) => {
