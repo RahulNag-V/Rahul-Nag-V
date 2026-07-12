@@ -20,7 +20,7 @@ function randomCommits() {
 const START_DATE = moment("2026-04-05");
 
 // End Date
-const END_DATE = moment("2026-07-11");
+const END_DATE = moment("2026-04-23");
 
 // ==========================================
 
