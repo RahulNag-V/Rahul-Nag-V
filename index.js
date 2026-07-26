@@ -17,10 +17,10 @@ function randomCommits() {
 // ================= CONFIG =================
 
 // Start Date
-const START_DATE = moment("2026-07-23");
+const START_DATE = moment("2026-08-23");
 
 // End Date
-const END_DATE = moment("2026-07-26");
+const END_DATE = moment("2026-08-24");
 
 // ==========================================
 
