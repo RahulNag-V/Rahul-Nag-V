@@ -8,7 +8,7 @@ const path = "./data.json";
 // ================= CONFIG =================
 
 // Start Date
-const START_DATE = moment("2026-07-23");
+const START_DATE = moment("2026-07-22");
 
 // End Date
 const END_DATE = moment("2026-07-26");
