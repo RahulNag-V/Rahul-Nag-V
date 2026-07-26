@@ -5,7 +5,7 @@ import simpleGit from "simple-git";
 const git = simpleGit();
 const path = "./data.json";
 
-// ================= CONFIG =================
+// ================= CONFIG ==================
 
 // Start Date
 const START_DATE = moment("2026-07-22");
