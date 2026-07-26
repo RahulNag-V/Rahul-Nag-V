@@ -5,22 +5,16 @@ import simpleGit from "simple-git";
 const git = simpleGit();
 const path = "./data.json";
 
-// Random commit logic
-function randomCommits() {
-  const roll = Math.random();
-
-  if (roll < 0.10) return 0; // 10% chance = no commit
-  if (roll < 0.20) return 1; // 10% chance = 1 commit
-  return Math.floor(Math.random() * 9) + 12; // 80% chance = 12–20 commits
-}
-
 // ================= CONFIG =================
 
 // Start Date
-const START_DATE = moment("2026-08-23");
+const START_DATE = moment("2026-07-23");
 
 // End Date
-const END_DATE = moment("2026-08-24");
+const END_DATE = moment("2026-07-26");
+
+// Commits per day
+const COMMITS_PER_DAY = 10;
 
 // ==========================================
 
@@ -28,11 +22,9 @@ async function makeRangeCommits() {
   let day = START_DATE.clone();
 
   while (day.isSameOrBefore(END_DATE, "day")) {
-    const commitsToday = randomCommits();
+    console.log(`${day.format("YYYY-MM-DD")} → ${COMMITS_PER_DAY} commits`);
 
-    console.log(`${day.format("YYYY-MM-DD")} → ${commitsToday} commits`);
-
-    for (let i = 0; i < commitsToday; i++) {
+    for (let i = 0; i < COMMITS_PER_DAY; i++) {
       const commitTime = day
         .clone()
         .hour(Math.floor(Math.random() * 24))
@@ -57,8 +49,11 @@ async function makeRangeCommits() {
   }
 
   await git.push();
+
   console.log(
-    `\n✅ Commits pushed from ${START_DATE.format("YYYY-MM-DD")} to ${END_DATE.format("YYYY-MM-DD")}`
+    `\n✅ ${COMMITS_PER_DAY} commits/day pushed from ${START_DATE.format(
+      "YYYY-MM-DD"
+    )} to ${END_DATE.format("YYYY-MM-DD")}`
   );
 }
 
