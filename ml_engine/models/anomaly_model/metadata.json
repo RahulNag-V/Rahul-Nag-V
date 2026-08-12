@@ -1,0 +1,25 @@
+{
+    "model_name": "IsolationForest",
+    "training_date": "2026-08-11T07:27:44.076426+00:00",
+    "feature_names": [
+        "flow_duration",
+        "packet_count",
+        "total_bytes",
+        "average_packet_size",
+        "packets_per_second",
+        "bytes_per_second",
+        "source_port",
+        "destination_port",
+        "protocol_ICMP",
+        "protocol_TCP",
+        "protocol_UDP"
+    ],
+    "dataset": "test_data.csv",
+    "model_parameters": {
+        "n_estimators": 100,
+        "contamination": 0.05,
+        "random_state": 42,
+        "max_samples": "auto"
+    },
+    "version": "1.0"
+}
