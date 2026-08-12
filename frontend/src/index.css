@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Primary Background #F8FAFC */
+    --background: 210 40% 98%;
+    /* Primary Text #020617 */
+    --foreground: 222 47% 4%;
+
+    /* Cards #FFFFFF */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 4%;
+
+    /* Premium Cyan/Blue Gradient Base */
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary backgrounds / muted areas */
+    --secondary: 214 32% 91%;
+    /* Secondary Text #475569 */
+    --secondary-foreground: 215 16% 47%;
+
+    --muted: 214 32% 91%;
+    /* Muted Text #64748B */
+    --muted-foreground: 215 14% 65%;
+
+    --accent: 214 32% 91%;
+    --accent-foreground: 222 47% 4%;
+
+    /* Danger #E11D48 */
+    --destructive: 346 77% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Warning #D97706 */
+    --warning: 38 92% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Success #10B981 */
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    /* Borders #E2E8F0 */
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.75rem; /* Smoother border radius */
+    --glow: 221 83% 53%;
+  }
+
+  .dark {
+    /* Premium Deep Background #020617 (Slate 950) */
+    --background: 222 47% 4%;
+    /* Primary Text #F8FAFC */
+    --foreground: 210 40% 98%;
+
+    /* Cards #0F172A (Slate 900) */
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Bright Electric Cyan Primary #06B6D4 */
+    --primary: 191 97% 43%;
+    --primary-foreground: 222 47% 4%;
+
+    /* Secondary background #1E293B */
+    --secondary: 222 47% 15%;
+    /* Secondary text #94A3B8 */
+    --secondary-foreground: 215 14% 65%;
+
+    --muted: 222 47% 15%;
+    /* Muted text #64748B */
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 222 47% 15%;
+    --accent-foreground: 210 40% 98%;
+
+    /* Danger #F43F5E */
+    --destructive: 346 87% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Warning #FBBF24 */
+    --warning: 45 93% 56%;
+    --warning-foreground: 222 47% 4%;
+
+    /* Success #34D399 */
+    --success: 158 72% 51%;
+    --success-foreground: 222 47% 4%;
+
+    /* Borders #1E293B */
+    --border: 222 47% 15%;
+    --input: 222 47% 15%;
+    --ring: 191 97% 43%;
+    --glow: 191 97% 43%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Glassmorphism Utilities */
+  .glass {
+    @apply bg-background/60 backdrop-blur-md border border-border/50 shadow-sm;
+  }
+  
+  .glass-card {
+    @apply bg-card/60 backdrop-blur-xl border border-border/50 shadow-sm;
+  }
+  
+  /* Buttons and interactive elements */
+  button, .btn, a {
+    @apply transition-all duration-300;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px hsl(var(--glow) / 0.1), 0 8px 10px -6px hsl(var(--glow) / 0.1);
+  }
+}
+
+/* Global Theme Transitions */
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video, button, input, select, textarea {
+  transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease, box-shadow 300ms ease, transform 300ms ease;
+}
+
+/* Exclude SVGs / Charts from global color transition to avoid jitter */
+svg, svg *, .recharts-surface, .recharts-surface * {
+  transition: none !important;
+}
+
+/* Page Transitions */
+.page-transition-enter {
+  animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ambient Background Animations */
+.bg-ambient-gradient {
+  background: radial-gradient(circle at top left, hsl(var(--primary) / 0.05) 0%, transparent 40%),
+              radial-gradient(circle at bottom right, hsl(var(--success) / 0.03) 0%, transparent 40%);
+}
+
+.dark .bg-ambient-gradient {
+  background: radial-gradient(circle at top left, hsl(var(--primary) / 0.1) 0%, transparent 40%),
+              radial-gradient(circle at bottom right, hsl(var(--destructive) / 0.05) 0%, transparent 40%);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/60;
+}
