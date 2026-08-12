@@ -1,0 +1,21 @@
+# Final Submission Checklist
+
+- [x] Source code complete
+- [x] README complete
+- [x] Project report complete
+- [x] Presentation complete
+- [x] Architecture diagram complete
+- [x] ER diagram complete
+- [x] ML pipeline diagram complete
+- [ ] Screenshots inserted (To be done manually by user)
+- [ ] Actual results inserted (To be done manually by user)
+- [x] References verified
+- [x] Demo PCAP verified
+- [x] Backend tested
+- [x] Frontend tested
+- [x] Full demo tested
+- [x] Viva questions prepared
+- [x] GitHub repository cleaned
+- [x] .env excluded
+- [x] Credentials excluded
+- [x] Final ZIP prepared
