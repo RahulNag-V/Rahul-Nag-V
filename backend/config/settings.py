@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     DATA_DIR: str = os.path.join(BASE_DIR, "data")
     UPLOAD_DIR: str = os.path.join(DATA_DIR, "uploads")
     
-    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8")
+    model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
         
 settings = Settings()
 
